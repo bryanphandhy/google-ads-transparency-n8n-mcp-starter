@@ -1,0 +1,76 @@
+{
+  "name": "ApexFetch Weekly Google & LinkedIn Competitor Ads Monitor (EU DSA Reach)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every Monday 9AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apexfetch~google-ads-transparency-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "256" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"nike.com\", \"shopify.com\", \"hubspot.com\"],\n  \"region\": \"DE\",\n  \"maxAds\": 30,\n  \"minDaysRunning\": 14,\n  \"includeEuReachAndTargeting\": true\n}"
+      },
+      "id": "google-ads-fetch",
+      "name": "Fetch Google Ads EU Reach",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apexfetch~linkedin-ad-library-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "256" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"accountOwners\": [\"Stripe\", \"HubSpot\"],\n  \"countries\": \"DE\",\n  \"dateOption\": \"last-30-days\",\n  \"maxAds\": 20,\n  \"includeEuReachAndTargeting\": true\n}"
+      },
+      "id": "linkedin-ads-fetch",
+      "name": "Fetch LinkedIn B2B Ads & Targeting",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 420]
+    }
+  ],
+  "connections": {
+    "Every Monday 9AM": {
+      "main": [
+        [
+          { "node": "Fetch Google Ads EU Reach", "type": "main", "index": 0 },
+          { "node": "Fetch LinkedIn B2B Ads & Targeting", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apexfetch-ad-intel-and-b2b": {
+      "url": "https://mcp.apify.com/?actors=apexfetch/google-ads-transparency-scraper,apexfetch/linkedin-ad-library-scraper,apexfetch/meta-ad-library-winning-ads-scraper,apexfetch/b2b-website-leads-contact-enricher",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
