@@ -51,7 +51,7 @@
         "resource": "actor",
         "operation": "run",
         "actorId": "apexfetch/linkedin-ad-library-scraper",
-        "customBody": "{\n  \"query\": \"HubSpot\",\n  \"countries\": [\n    \"US\",\n    \"DE\"\n  ],\n  \"maxAds\": 25,\n  \"includeEuReachAndTargeting\": true\n}",
+        "customBody": "{\n  \"query\": \"HubSpot\",\n  \"countries\": \"US,DE\",\n  \"maxAds\": 25,\n  \"includeEuReachAndTargeting\": true\n}",
         "memory": 256,
         "waitForFinish": 180
       },
