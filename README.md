@@ -1,5 +1,7 @@
 # Google Ads Transparency & LinkedIn Ad Library Starter Kit (n8n + Claude MCP + Python)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-google-ads-transparency-n8n-mcp-starter-360ffb1b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-google-ads-transparency-n8n-mcp-starter-360ffb1b)
+
 > **1-Command AI Agent Plugin (Claude Code, Cursor, Gemini CLI & `skills.sh`):** Install all ApexFetch Actors at once via [`bryanphandhy/apexfetch-agent-tools`](https://github.com/bryanphandhy/apexfetch-agent-tools) (`npx skills add bryanphandhy/apexfetch-agent-tools` or `gemini extensions install https://github.com/bryanphandhy/apexfetch-agent-tools`).
 
 > **MIT-licensed starter kit** for cross-platform B2B paid ad intelligence across **Google Ads Transparency Center** (Search, YouTube, Shopping, Display) and **LinkedIn Ad Library** (Company/Job/Audience targeting matrix, EU DSA impressions, legal payer, clean landing URLs) — powered by lightweight **256 MB Apify Actors** by **ApexFetch Studio** (zero login, hard `maxAds` caps, `$0` on filtered/failed ads).
