@@ -1,0 +1,138 @@
+{
+  "name": "Cross-Channel Google Ads Transparency & LinkedIn Ad Library Monitor (Official Apify Node)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (2 Minutes)\n1. Add your **Apify API** credential (`$5/mo` free tier: https://apify.com/apexfetch).\n2. Monitors both **Google Ads Transparency Center** (Search, Shopping, YouTube) and **LinkedIn Ad Library** (no cookies/login) in parallel every Monday.\n3. Merges EU reach & B2B ad copy into one weekly competitive intelligence digest for Slack or Notion.",
+        "height": 260,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-setup-gl",
+      "name": "Sticky Note — Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "sched-gl-1",
+      "name": "Weekly Competitor Monitor Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 400]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": "apexfetch/google-ads-transparency-scraper",
+        "customBody": "{\n  \"query\": \"hubspot.com\",\n  \"region\": \"DE\",\n  \"maxAds\": 25,\n  \"includeEuReachAndTargeting\": true\n}",
+        "memory": 256,
+        "waitForFinish": 180
+      },
+      "id": "apify-gads-2",
+      "name": "Run Google Ads Transparency (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resource": "actor",
+        "operation": "run",
+        "actorId": "apexfetch/linkedin-ad-library-scraper",
+        "customBody": "{\n  \"query\": \"HubSpot\",\n  \"countries\": [\n    \"US\",\n    \"DE\"\n  ],\n  \"maxAds\": 25,\n  \"includeEuReachAndTargeting\": true\n}",
+        "memory": 256,
+        "waitForFinish": 180
+      },
+      "id": "apify-liads-3",
+      "name": "Run LinkedIn Ad Library (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [460, 500]
+    },
+    {
+      "parameters": {
+        "resource": "dataset",
+        "operation": "getItems",
+        "datasetId": "={{ $json.defaultDatasetId }}"
+      },
+      "id": "apify-ds-gads-4",
+      "name": "Get Google Ads Items (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "resource": "dataset",
+        "operation": "getItems",
+        "datasetId": "={{ $json.defaultDatasetId }}"
+      },
+      "id": "apify-ds-liads-5",
+      "name": "Get LinkedIn Ads Items (Apify)",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [740, 500]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "merge-gl-6",
+      "name": "Merge Cross-Channel Ads",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1000, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { totalAds: items.length, topSample: items.slice(0, 15) } }];"
+      },
+      "id": "code-gl-7",
+      "name": "Build Cross-Channel Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1240, 400]
+    }
+  ],
+  "connections": {
+    "Weekly Competitor Monitor Trigger": {
+      "main": [
+        [
+          {"node": "Run Google Ads Transparency (Apify)", "type": "main", "index": 0},
+          {"node": "Run LinkedIn Ad Library (Apify)", "type": "main", "index": 0}
+        ]
+      ]
+    },
+    "Run Google Ads Transparency (Apify)": {
+      "main": [[{"node": "Get Google Ads Items (Apify)", "type": "main", "index": 0}]]
+    },
+    "Run LinkedIn Ad Library (Apify)": {
+      "main": [[{"node": "Get LinkedIn Ads Items (Apify)", "type": "main", "index": 0}]]
+    },
+    "Get Google Ads Items (Apify)": {
+      "main": [[{"node": "Merge Cross-Channel Ads", "type": "main", "index": 0}]]
+    },
+    "Get LinkedIn Ads Items (Apify)": {
+      "main": [[{"node": "Merge Cross-Channel Ads", "type": "main", "index": 1}]]
+    },
+    "Merge Cross-Channel Ads": {
+      "main": [[{"node": "Build Cross-Channel Digest", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
