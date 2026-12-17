@@ -19,7 +19,7 @@
 | Platform | Direct Access | Best For |
 | :--- | :--- | :--- |
 | **Free Web Sandbox** | [ApexFetch.cv Ad Spy Tool](https://apexfetch.cv/tools/ad-spy.html) | Instant JSON test with zero signup |
-| **RapidAPI (Freemium REST)** | [ApexFetch APIs on RapidAPI](https://rapidapi.com/search/ApexFetch) | Instant `x-rapidapi-key` REST calls (`25` free calls/mo + Pro/Ultra tiers) |
+| **RapidAPI (Freemium REST)** | [ApexFetch APIs on RapidAPI](https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance) | Instant `x-rapidapi-key` REST calls (`25` free calls/mo + Pro/Ultra tiers) |
 | **ZylaLabs (+ Hosted MCP)** | [Google Ads Transparency EU Reach API](https://zylalabs.com/api-marketplace/data+%26+analytics/google+ads+transparency+eu+reach+intel+api/16711) | REST API + `https://mcp.zylalabs.com/mcp` (`$5` free AI credits) |
 | **api.market (MCP v3.0)** | [ApexFetch Storefront](https://api.market/store/apexfetch) | Unified REST & MCP Gateway |
 | **Apify Store (Batch + MCP)** | [Google Ads Transparency Center Scraper & API](https://apify.com/apexfetch/google-ads-transparency-scraper) | High-volume batch runs (`$5/mo` free tier, `$1.00–$1.50/1K` ads) |
@@ -75,9 +75,9 @@ curl -H "Authorization: Bearer $APIFY_TOKEN" \
 
 | Tool | Best For | Access |
 | :--- | :--- | :--- |
-| **Google Ads Transparency Center API** | Search, YouTube & Shopping ads + EU/EEA surface reach | [Apify](https://apify.com/apexfetch/google-ads-transparency-scraper) · [RapidAPI](https://rapidapi.com/search/ApexFetch) |
-| **Meta Ad Library & Winning Ads API** | Winning Facebook/IG ads, EU DSA reach & storefront tech | [Apify](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) · [RapidAPI](https://rapidapi.com/search/ApexFetch) |
-| **B2B Email MX & Pixel Enricher API** | Chain ad datasets into MX-verified emails & 36 ad pixels | [Apify](https://apify.com/apexfetch/b2b-website-leads-contact-enricher) · [RapidAPI](https://rapidapi.com/search/ApexFetch) |
-| **Instagram Reels & TikTok Transcript APIs** | 99-language transcripts, 3s viral hooks & WPM pacing | [RapidAPI](https://rapidapi.com/search/ApexFetch) · [ZylaLabs](https://zylalabs.com/api-marketplace/other/instagram+reels+transcript+viral+hook+api/16741) |
-| **Facebook Video Ads Transcript API** | Transcribe active Meta video ads + 3s spoken hooks & EU reach | [RapidAPI](https://rapidapi.com/search/ApexFetch) · [api.market](https://api.market/store/apexfetch) |
-| **YouTube Transcript & Shorts Intel API** | 130+ language transcripts, Viral Outliers, Obsidian MD & RAG chunks | [Apify](https://apify.com/apexfetch/youtube-fast-transcripts-intel) · [RapidAPI](https://rapidapi.com/search/ApexFetch) |
+| **Google Ads Transparency Center API** | Search, YouTube & Shopping ads + EU/EEA surface reach | [Apify](https://apify.com/apexfetch/google-ads-transparency-scraper) · [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-google-ads-transparency-api) |
+| **Meta Ad Library & Winning Ads API** | Winning Facebook/IG ads, EU DSA reach & storefront tech | [Apify](https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper) · [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-meta-ad-library-winning-ads-api) |
+| **B2B Email MX & Pixel Enricher API** | Chain ad datasets into MX-verified emails & 36 ad pixels | [Apify](https://apify.com/apexfetch/b2b-website-leads-contact-enricher) · [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-b2b-email-mx-enricher-api) |
+| **Instagram Reels & TikTok Transcript APIs** | 99-language transcripts, 3s viral hooks & WPM pacing | [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-instagram-reels-transcript-api) · [ZylaLabs](https://zylalabs.com/api-marketplace/other/instagram+reels+transcript+viral+hook+api/16741) |
+| **Facebook Video Ads Transcript API** | Transcribe active Meta video ads + 3s spoken hooks & EU reach | [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-facebook-video-ads-transcript-api) · [api.market](https://api.market/store/apexfetch) |
+| **YouTube Transcript & Shorts Intel API** | 130+ language transcripts, Viral Outliers, Obsidian MD & RAG chunks | [Apify](https://apify.com/apexfetch/youtube-fast-transcripts-intel) · [RapidAPI](https://rapidapi.com/Tr%C3%ADPhanMinh/api/apexfetch-youtube-transcript-intel-api) |
