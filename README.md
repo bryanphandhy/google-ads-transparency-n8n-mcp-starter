@@ -1,12 +1,15 @@
 # Google Ads Transparency Starter Kit (n8n + Claude MCP + REST API + Python)
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bryanphandhy-google-ads-transparency-n8n-mcp-starter-360ffb1b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bryanphandhy-google-ads-transparency-n8n-mcp-starter-360ffb1b)
+[![Free Live Sandbox](https://img.shields.io/badge/ApexFetch.cv-Free%20Live%20Sandbox-38bdf8?style=flat-square)](https://apexfetch.cv/tools/ad-spy.html)
+
+> **Try Live (No Login):** Test Google Ads Transparency, Meta Ad Library, YouTube transcripts, and DNS MX email checks in your browser at **[https://apexfetch.cv](https://apexfetch.cv/)** ([Free Ad Spy Tool](https://apexfetch.cv/tools/ad-spy.html) | [API Comparison Guide](https://apexfetch.cv/alternatives/meta-google-ads-api.html)).
 
 > **1-Command AI Agent Plugin (Claude Code, Cursor, Gemini CLI & `skills.sh`):** Install all ApexFetch tools at once via [`bryanphandhy/apexfetch-agent-tools`](https://github.com/bryanphandhy/apexfetch-agent-tools) (`npx skills add bryanphandhy/apexfetch-agent-tools`).
 
 > **MIT-licensed starter kit** for paid ad intelligence on **Google Ads Transparency Center** (Search, YouTube, Shopping, Display, EU DSA reach, longevity winning scores) — available both on **Apify Store** (256 MB Actor + Hosted MCP) AND as a **sub-second REST API on RapidAPI, ZylaLabs & api.market**.
 
-[![ApexFetch Studio Portal](https://img.shields.io/badge/ApexFetch%20Studio-Live%20Portal-00E5FF?style=for-the-badge)](https://bryanphandhy.github.io/apexfetch-studio/)
+[![ApexFetch.cv Live Portal](https://img.shields.io/badge/ApexFetch.cv-Live%20Sandbox%20%26%20Portal-00E5FF?style=for-the-badge)](https://apexfetch.cv/)
 [![Open Benchmark Dataset](https://img.shields.io/badge/Hugging%20Face-50%20EU%20Google%20Ads%20Dataset-FFD21E?style=for-the-badge)](https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark)
 
 ---
@@ -15,6 +18,7 @@
 
 | Platform | Direct Access | Best For |
 | :--- | :--- | :--- |
+| **Free Web Sandbox** | [ApexFetch.cv Ad Spy Tool](https://apexfetch.cv/tools/ad-spy.html) | Instant JSON test with zero signup |
 | **RapidAPI (Freemium REST)** | [ApexFetch APIs on RapidAPI](https://rapidapi.com/search/ApexFetch) | Instant `x-rapidapi-key` REST calls (`25` free calls/mo + Pro/Ultra tiers) |
 | **ZylaLabs (+ Hosted MCP)** | [Google Ads Transparency EU Reach API](https://zylalabs.com/api-marketplace/data+%26+analytics/google+ads+transparency+eu+reach+intel+api/16711) | REST API + `https://mcp.zylalabs.com/mcp` (`$5` free AI credits) |
 | **api.market (MCP v3.0)** | [ApexFetch Storefront](https://api.market/store/apexfetch) | Unified REST & MCP Gateway |
